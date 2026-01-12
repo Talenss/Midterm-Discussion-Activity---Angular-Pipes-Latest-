@@ -1,0 +1,86 @@
+<div>
+   <!-- Displays the date without using any pipe -->
+   Today's date :- {{presentDate}}
+</div>
+
+<div>
+   <!-- date pipe: converts the date into a readable default date format -->
+   Today's date :- {{presentDate | date }}
+</div>
+
+<div>
+   <!-- shortDate: shows date in short format (MM/DD/YY) -->
+   This is a short date: {{presentDate | date: 'shortDate' }} <br/>
+
+   <!-- fullDate: shows complete date with day, month, year -->
+   This line shows the full date: {{presentDate | date: 'fullDate' }} <br/>
+
+   <!-- custom format: shows month/day/year in chosen format -->
+   This will show a formatted date: {{presentDate | date: 'M/dd/yyyy'}} <br/>
+
+   <!-- h:mm: shows only hours and minutes -->
+   This indicates the hours and minutes: {{presentDate | date: 'h:mm'}}
+   </div>
+<br>
+<div>
+   <!-- uppercase: converts text to capital letters -->
+   <div>{{name | uppercase}}</div>
+</div>
+<br>
+<div>
+    <!-- fullDate + uppercase: shows full date and converts it to uppercase -->
+    Date with uppercase :- {{presentDate | date : 'fullDate' | uppercase}}<br/>
+
+    <!-- medium + lowercase: shows medium date format and converts it to lowercase -->
+    Date with lowercase :- {{presentDate | date: 'medium' | lowercase}} <br/>
+</div>
+
+<h3>Currency Pipe</h3>
+
+<!-- currency pipe: formats number as currency (default symbol) -->
+<p>{{price | currency:'':true}}</p>
+
+<!-- currency pipe: formats number as Indian Rupees (INR) -->
+<p>{{price | currency:'INR'}}</p>
+
+<div>
+   <!-- slice pipe: starts from index 2 till end -->
+   <h3>Start index:- {{Fruits | slice:2}}</h3>
+
+   <!-- slice pipe: starts from index 1 and ends at index 4 -->
+   <h4>Start and end index :- {{Fruits | slice:1:4}}</h4>
+
+   <!-- slice pipe: takes last 2 elements -->
+   <h5>Negative index:- {{Fruits | slice:-2}}</h5>
+
+   <!-- slice pipe: extracts elements using negative start and end -->
+   <h6>Negative start and end index:- {{Fruits | slice:-4:-2}}</h6>
+</div>
+
+<div style="text-align:center">
+   <!-- number pipe: minimum 3 digits, 1 decimal place -->
+   <p> Apply formatting:- {{decimalNum1 | number:'3.1'}}</p>
+
+   <!-- number pipe: minimum 2 digits, 1 to 4 decimal places -->
+   <p> Apply formatting:- {{decimalNum1 | number: '2.1-4'}} </p>
+</div>
+
+<div>
+<!-- Percent Pipe -->
+<p>Completion: {{ decimalNum2 | percent }}</p>
+<p>Completion: {{ decimalNum3 | percent }}</p>
+
+</div>
+<br>
+<div>
+<!-- Title Case Pipe -->
+<p>Name in title case: {{ name | titlecase }}</p>
+<p>Object in title case: {{ object | titlecase }}</p>
+<p>Verb in title case: {{ verb | titlecase }}</p>
+</div>
+<div>
+  <br>
+<!-- JSON Pipe -->
+<p>User data:</p>
+<pre>{{ user | json }}</pre>
+</div>
